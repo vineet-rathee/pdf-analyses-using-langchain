@@ -7,8 +7,8 @@ import { TaskType } from "@google/generative-ai";
 // chat model to get answer 
 export function getChatModel() {
   return new ChatGoogleGenerativeAI({
-    apiKey: process.env.GOOGLE_API_KEY,
-    model: "gemini-3.8-flash",
+    apiKey: process.env.GOOGLE_CHAT_API_KEY,
+    model: process.env.GOOGLE_CHAT_MODEL,
     temperature: 0,
   });
 }
@@ -19,7 +19,7 @@ export function getEmbeddingModel(taskType = TaskType.RETRIEVAL_DOCUMENT) {
 
   return new GoogleGenerativeAIEmbeddings({
     apiKey: process.env.GOOGLE_API_KEY,
-    model: "gemini-embedding-2",
+    model: process.env.GOOGLE_EMBEDDING_MODEL,
     taskType,
     ...(dimension > 0 ? { outputDimensionality: dimension } : {}),
   });

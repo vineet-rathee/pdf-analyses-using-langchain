@@ -43,6 +43,7 @@ export async function generateAnswer(question, chunks) {
     return { answer: NOT_FOUND, sources: [] };
   }
 
+  console.time("llm answer");
   const chain = prompt.pipe(getChatModel()).pipe(new StringOutputParser());
   const answer = (
     await chain.invoke({
@@ -50,6 +51,7 @@ export async function generateAnswer(question, chunks) {
       question,
     })
   ).trim();
+  console.timeEnd("llm answer");
 
   const isUnknown = answer.toLowerCase().startsWith("i don't know based on the provided pdf");
 
